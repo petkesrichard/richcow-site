@@ -7,7 +7,7 @@ The Rich Cow website, served by GitHub Pages from the `main` branch of this repo
 - `404.html`: shown for any address that has no page.
 - `app-ads.txt`: the sellers allowed to sell ad space in Rich Cow's apps. Ad networks read it from
   the root of the developer website named in the store listing.
-- `fishcraft.png`, `favicon.svg`: pictures used by the pages.
+- `favicon.svg`: the browser tab icon.
 - `.nojekyll`: tells GitHub Pages to serve the files without running Jekyll.
 - `CNAME`: the custom domain. GitHub Pages reads it; do not delete it.
 
@@ -21,4 +21,3 @@ The domain is registered at GoDaddy, and its DNS stays there. The records that p
 | CNAME | www  | petkesrichard.github.io                                               |
 
 The MX, SPF and other mail records belong to the Microsoft 365 mailbox and must stay as they are.
-`fishcraft.richcow.gg` is a separate site on Cloudflare Pages.
