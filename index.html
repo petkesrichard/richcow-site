@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rich Cow</title>
+    <meta name="description" content="Rich Cow makes games. Play, win, enjoy!" />
+    <meta property="og:title" content="Rich Cow" />
+    <meta property="og:description" content="Play, win, enjoy!" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://richcow.gg/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      :root {
+        --hide: #fbfaf6;
+        --spot: #17130f;
+        --grass: #2f7d4a;
+        --bell: #e9b422;
+        --nose: #f3a6b4;
+        --rounded: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Varela Round",
+          "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--hide);
+        color: var(--spot);
+        font: 500 1.125rem/1.5 var(--rounded);
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 1fr auto;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* The hide: a few large spots that bleed off the edges of the page. */
+      .hide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .hide path {
+        fill: var(--spot);
+      }
+
+      main,
+      footer {
+        width: min(100%, 68rem);
+        margin: 0 auto;
+        padding-inline: clamp(1.25rem, 5vw, 3.5rem);
+      }
+      main {
+        padding-block: clamp(2.5rem, 9vh, 6rem) 3rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(4.25rem, 19vw, 13rem);
+        font-weight: 900;
+        line-height: 0.82;
+        letter-spacing: -0.045em;
+        /* White ink that inverts whatever is under it: black on the hide, white on a spot. */
+        color: #fff;
+        mix-blend-mode: difference;
+      }
+      h1 span {
+        display: block;
+      }
+      h1 .on-spot {
+        margin-left: clamp(1.5rem, 14vw, 11rem);
+      }
+
+      .motto {
+        display: inline-block;
+        margin: clamp(1.75rem, 5vh, 3rem) 0 0;
+        padding: 0.35em 0.9em 0.4em;
+        background: var(--bell);
+        border-radius: 999px;
+        font-size: clamp(1.125rem, 2.6vw, 1.6rem);
+        font-weight: 800;
+        transform: rotate(-2deg);
+      }
+
+      .game {
+        margin-top: clamp(3rem, 12vh, 7rem);
+        max-width: 31rem;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0 1.25rem;
+        align-items: center;
+        padding: 1.1rem 1.4rem 1.1rem 1.1rem;
+        background: var(--hide);
+        border: 3px solid var(--spot);
+        border-radius: 1.75rem;
+        color: inherit;
+        text-decoration: none;
+      }
+      .game img {
+        grid-row: span 2;
+        width: 5.5rem;
+        height: 5.5rem;
+        border-radius: 1.25rem;
+        display: block;
+      }
+      .game h2 {
+        margin: 0;
+        align-self: end;
+        font-size: 1.75rem;
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .game p {
+        margin: 0.15rem 0 0;
+        align-self: start;
+        line-height: 1.35;
+      }
+      .game:hover,
+      .game:focus-visible {
+        background: var(--bell);
+      }
+
+      footer {
+        padding-block: 1.5rem 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 2rem;
+        justify-content: space-between;
+        font-size: 1rem;
+      }
+      footer p {
+        margin: 0;
+        padding: 0.2em 0.7em;
+        background: var(--hide);
+        border-radius: 999px;
+      }
+      footer a {
+        color: inherit;
+        font-weight: 800;
+        text-decoration-color: var(--grass);
+        text-decoration-thickness: 3px;
+        text-underline-offset: 0.2em;
+      }
+      footer a:hover {
+        text-decoration-color: var(--nose);
+      }
+
+      a:focus-visible {
+        outline: 4px solid var(--grass);
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="hide" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path
+        d="M470 150c90-70 250-95 400-70 150 25 300 60 370 170 60 95 20 215-90 265-95 43-190 15-290 45-110 33-190 110-300 70-105-38-175-150-180-265-3-85 30-165 90-215Z"
+      />
+      <path d="M-60 560c70-60 190-70 270-20 75 47 110 150 60 225-45 68-150 95-240 75-95-21-170-90-165-170 3-45 35-80 75-110Z" />
+      <path d="M1010 640c50-35 130-30 175 15 40 40 45 110 5 150-45 45-140 45-190 5-50-40-45-130 10-170Z" />
+      <path d="M150-40c60-20 140 0 165 55 22 48-10 105-65 120-60 16-135-5-160-60-22-48 10-98 60-115Z" />
+    </svg>
+
+    <main>
+      <h1><span>Rich</span> <span class="on-spot">Cow</span></h1>
+      <p class="motto">Play, win, enjoy!</p>
+
+      <a class="game" href="https://fishcraft.richcow.gg/">
+        <img src="fishcraft.png" alt="" width="88" height="88" />
+        <h2>Fishcraft</h2>
+        <p>Our fishing game for Android.</p>
+      </a>
+    </main>
+
+    <footer>
+      <p>Write to us: <a href="mailto:support@richcow.gg">support@richcow.gg</a></p>
+      <p>© 2026 Rich Cow</p>
+    </footer>
+  </body>
+</html>
